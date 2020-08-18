@@ -93,7 +93,7 @@ The abstract class `Enumerated` requires a `name` value in its constructor: this
 
 First you will note that the `Enumerated` class is extensible: `AddCustomTaxonomy()` enables you to add additional enumerated values outside the default class.  For the WordPress wrapper this is a critical feature, as adding custom taxonomies is one of the basic principles of extending WordPress.
 
-Second you will see the `Parse(string name)` method.  This enables you to take a string and attempt to parse it into an enumerated value.  The base method returns an `Option<T>` - another feature inspired by F#, [see here](Option) - so you'll never receive a null or an exception.  Here the `Option<T>` is 'unwrapped' with a default value of `Blank`.  The implementation of `Parse()` in the base class uses a thread-safe cache to speed up the parsing.
+Second you will see the `Parse(string name)` method.  This enables you to take a string and attempt to parse it into an enumerated value.  The base method returns an `Option<T>` - another feature inspired by F#, [see here](Jeebs-(Option)) - so you'll never receive a null or an exception.  Here the `Option<T>` is 'unwrapped' with a default value of `Blank`.  The implementation of `Parse()` in the base class uses a thread-safe cache to speed up the parsing.
 
 ```csharp
 public class PostModel
@@ -114,7 +114,7 @@ Where this comes into its own is in serialising and deserialising values for a d
 
 ## Option
 
-The concepts and usage of this class is so important it has [its own section](Jeebs (Option)).
+The concepts and usage of this class is so important it has [its own section](Jeebs-(Option)).
 
 ## PagedList & PagingValues
 
