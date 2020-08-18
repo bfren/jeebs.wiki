@@ -1,5 +1,3 @@
-# Jeebs.Result
-
 ## Why?
 
 Inspired by learning F#, the Result project is centred around the monad `IR<T>`, which is an interface representing the result of an action.  There are many advantages to this approach:
