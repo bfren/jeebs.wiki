@@ -5,7 +5,7 @@ Inspired by learning F#, the Result project is centred around the monad `IR<T>`,
 - A more functional programming model is possible: instead of large methods, operations can be split into functions returning `IR<T>`
 - Null is never a problem
 - With disciplined use, uncaught exceptions can be a thing of the past
-- [Result chaining](Result/Chain) is possible
+- [Result chaining](Jeebs.Result.Chain) is possible
 
 `IR<T>` can be in one of three variants:
 
@@ -19,7 +19,7 @@ None of these are created directly, but via the `Result` static class, e.g.
 - `Result.OkV<T>(T value)` returns an `IOkV<T>` with a `T Value` property
 - `Result.Error<T>()` returns an `IError<T>`
 
-..and so on - I suggest you check out the source for the full list (Libraries/Jeebs.Result/Result.cs).
+..and so on - I suggest you check out the source for the full list [Result.cs](https://github.com/bencgreen/jeebs/blob/main/Libraries/Jeebs.Result/Result.cs).
 
 ## Usage
 
@@ -61,7 +61,7 @@ But what if there is an exception in `connectToDatabase()` or `runQuery()`?  Sur
 
 (If you don't want to know how it works, skip ahead to the next section!)
 
-One of the things that makes working with `IR<T>` significantly easier is LINQ support.  The following code comes from [RExtensions_SelectMany.cs](https://bcgit.uk/jeebs/v4/-/blob/main/Libraries/Jeebs.Result/Extensions/RExtensions_SelectMany.cs).
+One of the things that makes working with `IR<T>` significantly easier is LINQ support.  The following code comes from [RExtensions_SelectMany.cs](https://github.com/bencgreen/jeebs/blob/main/Libraries/Jeebs.Result/Extensions/RExtensions_SelectMany.cs).
 
 ```csharp
 public static IR<V> SelectMany<T, U, V>(this IR<T> @this, Func<T, IR<U>> bind, Func<T, U, V> map)
@@ -218,7 +218,7 @@ public IR<bool> sendConfirmationEmail(Customer customer, OrderInfo orderInfo)
 }
 ```
 
-(Of course, sending an email is where we would really want to use an asynchronous model.  For this we need the [result chain](Result/Chain) project.)
+(Of course, sending an email is where we would really want to use an asynchronous model.  For this we need the [result chain](Jeebs.Result.Chain) project.)
 
 The key part is `Result.OkV()`.  For the LINQ syntax to work you **must** return a **value**, not just an 'Ok'.  If we had done `Result.Ok<bool>()`, the `SelectMany()` function would turn that into an `IError<bool>` - check out the `switch` statements: anything other than an `IOkV<T>` match will return an `IError<T>`.
 
