@@ -1,5 +1,3 @@
-# Jeebs
-
 Welcome to Jeebs, a framework enabling Rapid Application Development.  Use the sidebar to navigate the documentation (still under construction) for the sub-packages.  The primary ones are [Jeebs.Apps.WebApps](Jeebs.Apps.WebApps), [Jeebs.Data](Jeebs.Data), [Jeebs.Result](Jeebs.Result), and [Jeebs.WordPress](Jeebs.WordPress).
 
 ## DateRange
