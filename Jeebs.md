@@ -1,5 +1,3 @@
-Welcome to Jeebs, a framework enabling Rapid Application Development.  Use the sidebar to navigate the documentation (still under construction) for the sub-packages.  The primary ones are [Jeebs.Apps.WebApps](Jeebs.Apps.WebApps), [Jeebs.Data](Jeebs.Data), [Jeebs.Result](Jeebs.Result), and [Jeebs.WordPress](Jeebs.WordPress).
-
 ## DateRange
 
 Using an `IRange<T>` interface (inspired by [Martin Fowler](https://martinfowler.com/eaaDev/Range.html)) this represents a range of dates, to help you determine if a date lies within that range, or another range overlaps that range.
