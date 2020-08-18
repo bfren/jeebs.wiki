@@ -58,9 +58,9 @@ You can set the properties to whatever you like (e.g. `dateTimeInt.Year = 34205`
 
 ## Enumerated & EnumeratedList
 
-`Enumerated` was written when I was writing my [WordPress](WordPress) wrapper library.  I wanted to be able to represent and persist string enumerations.  If C# supported Discriminated Unions like F# this would be a whole lot easier...
+`Enumerated` was written when I was writing my [WordPress](Jeebs.WordPress) wrapper library.  I wanted to be able to represent and persist string enumerations.  If C# supported Discriminated Unions like F# this would be a whole lot easier...
 
-Here is (some of) the code from [Taxonomy.cs](https://bcgit.uk/jeebs/v4/-/blob/main/Libraries/Jeebs.WordPress.Entities/Enums/Taxonomy.cs):
+Here is (some of) the code from [Taxonomy.cs](https://github.com/bencgreen/jeebs/blob/main/Libraries/Jeebs.WordPress.Entities/Enums/Taxonomy.cs):
 
 ```csharp
 public sealed class Taxonomy : Enumerated
@@ -114,7 +114,7 @@ Where this comes into its own is in serialising and deserialising values for a d
 
 ## Option
 
-The concepts and usage of this class is so important it has [its own section](Option).
+The concepts and usage of this class is so important it has [its own section](Jeebs (Option)).
 
 ## PagedList & PagingValues
 
