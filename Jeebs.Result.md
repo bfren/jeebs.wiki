@@ -39,18 +39,22 @@ What happens if there is a problem?  Will it throw an exception or catch it?  If
 What about the following:
 
 ```csharp
-public IR<int> CountCustomers()
-{
-    return connectToDatabase() switch
+public IR<int> CountCustomers() =>
+    connectToDatabase() switch
     {
-        IDbConnection db => runQuery(db) switch
-        {
-            List<Customer> customers => Result.OkV(customers.Count),
-            _ => Result.Error<int>().AddMsg().OfType<ErrorRunningCountQueryMsg>()
-        },
-        _ => Result.Error<int>().AddMsg().OfType<ErrorConnectingToDatabaseMsg>();
+        IDbConnection db => 
+            runQuery(db) switch
+            {
+                List<Customer> customers =>
+                    Result.OkV(customers.Count),
+
+                _ =>
+                    Result.Error<int>().AddMsg().OfType<ErrorRunningCountQueryMsg>()
+            },
+
+        _ =>
+            Result.Error<int>().AddMsg().OfType<ErrorConnectingToDatabaseMsg>();
     }
-}
 ```
 
 Here we get either an `IOkV<int>` where the `Value` property is the number of customers, or an `IError<int>` where the `Messages` property contains an error message helpfully telling you what went wrong.
@@ -64,19 +68,28 @@ But what if there is an exception in `connectToDatabase()` or `runQuery()`?  Sur
 One of the things that makes working with `IR<T>` significantly easier is LINQ support.  The following code comes from [RExtensions_SelectMany.cs](https://github.com/bencgreen/jeebs/blob/main/Libraries/Jeebs.Result/Extensions/RExtensions_SelectMany.cs).
 
 ```csharp
-public static IR<V> SelectMany<T, U, V>(this IR<T> @this, Func<T, IR<U>> bind, Func<T, U, V> map)
-    => @this switch
+public static IR<V> SelectMany<T, U, V>(this IR<T> @this, Func<T, IR<U>> bind, Func<T, U, V> map) =>
+    @this switch
     {
-        IOkV<T> t => bind(t.Value) switch
-        {
-            IOkV<U> u => map(t.Value, u.Value) switch
+        IOkV<T> t => 
+            bind(t.Value) switch
             {
-                V v => u.OkV(v),
-                _ => u.Error<V>()
-            }
-            { } e => e.Error<V>()
-        },
-        { } => e.Error<V>()
+                IOkV<U> u =>
+                    map(t.Value, u.Value) switch
+                    {
+                        V v => 
+                            u.OkV(v),
+
+                        _ =>
+                            u.Error<V>()
+                    },
+
+                { } e => 
+                    e.Error<V>()
+            },
+
+        { } => 
+            e.Error<V>()
     };
 ```
 
@@ -235,10 +248,10 @@ public class CustomerHasNoEmailAddressMsg : Jm.WithValueMsg<int>
 {
     private readonly int customerId;
 
-    public CustomerHasNoEmailAddressMsg(int customerId)
-      => this.customerId = customerId;
+    public CustomerHasNoEmailAddressMsg(int customerId) =>
+      this.customerId = customerId;
 
-    public override string ToString()
-      => $"Customer {customerId} does not have a valid email address.";
+    public override string ToString() =>
+      $"Customer {customerId} does not have a valid email address.";
 }
 ```
