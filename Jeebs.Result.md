@@ -249,9 +249,9 @@ public class CustomerHasNoEmailAddressMsg : Jm.WithValueMsg<int>
     private readonly int customerId;
 
     public CustomerHasNoEmailAddressMsg(int customerId) =>
-      this.customerId = customerId;
+        this.customerId = customerId;
 
     public override string ToString() =>
-      $"Customer {customerId} does not have a valid email address.";
+        $"Customer {customerId} does not have a valid email address.";
 }
 ```
