@@ -75,17 +75,17 @@ public sealed class Taxonomy : Enumerated
 
     private static readonly HashSet<Taxonomy> all;
 
-    static Taxonomy()
-        => all = new HashSet<Taxonomy>(new[] { PostCategory, PostTag, LinkCategory, NavMenu });
+    static Taxonomy() =>
+        all = new HashSet<Taxonomy>(new[] { PostCategory, PostTag, LinkCategory, NavMenu });
 
-    public static bool AddCustomTaxonomy(Taxonomy taxonomy)
-        => all.Add(taxonomy);
+    public static bool AddCustomTaxonomy(Taxonomy taxonomy) =>
+        all.Add(taxonomy);
 
-    public static Taxonomy Parse(string name)
-        => Parse(name, all.ToArray()).Unwrap(() => Blank);
+    public static Taxonomy Parse(string name) =>
+        Parse(name, all.ToArray()).Unwrap(() => Blank);
 
-    public static bool IsRegistered(Taxonomy taxonomy)
-        => IsRegistered(taxonomy.ToString(), all.ToArray());
+    public static bool IsRegistered(Taxonomy taxonomy) =>
+        IsRegistered(taxonomy.ToString(), all.ToArray());
 }
 ```
 
