@@ -112,10 +112,6 @@ Where this comes into its own is in serialising and deserialising values for a d
 
 ## MimeType
 
-## Option
-
-The concepts and usage of this class is so important it has [its own section](Jeebs-(Option)).
-
 ## PagedList & PagingValues
 
 ## Version
