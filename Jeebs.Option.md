@@ -110,6 +110,10 @@ if (option is None<T> failure)
 
 ## Return `None<T>`
 
+Most of the time you won't be creating `None<T>` values yourself - you will be wrapping functions and values in `Return<T>` and `Map<T>` (which we'll come to in a moment).
+
+However, sometimes you might want to do a check rather than wait for the Exception to be caught - in which case you'll need `F.OptionF.None<T>(IMsg)`.
+
 ## Map
 
 ### `Map<T, U>(Option<T>, Func<T, U>, Handler) -> Option<U>`
